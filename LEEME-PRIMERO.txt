@@ -1,0 +1,42 @@
+=====================================================================
+  APEX POLARIS VI (RX 580 Edition) - v1.0.0 Portable
+  Optimizado para AMD Radeon RX 580 (8 GB) + 16 GB RAM + Windows 10/11
+=====================================================================
+
+IMPORTANTE:
+- Este paquete NO incluye archivos del juego. Necesitas tu propia copia
+  de la carpeta del juego que contiene game_scarlett_master.exe.
+- NO ejecutes como Administrador (divide la cache de shaders de AMD).
+
+---------------------------------------------------------------------
+PASOS PARA JUGAR (SOLO 4 PASOS)
+---------------------------------------------------------------------
+1. Descomprime este ZIP en una carpeta normal (ej. C:\Juegos\Apex-Polaris-VI).
+   (Si te pide .NET 8, instala ".NET 8 Desktop Runtime x64" de Microsoft.)
+
+2. Haz doble clic en:
+      Jugar-Apex-Polaris-VI.cmd
+   Esto instala automaticamente toda la configuracion optimizada
+   (preset dorado RX 580 + Frame Gen 2x + 30 flags) y abre el launcher.
+
+3. Dentro del launcher (solo la primera vez):
+   - Haz clic en "Select" / "Browse" y elige la carpeta donde tienes
+     game_scarlett_master.exe.
+   - Haz clic en "Prepare" y espera a que termine (tarda unos minutos
+     SOLO la primera vez; despues arranca rapido siempre).
+
+4. Haz clic en "Play" y a jugar!
+   - Con F8 o 0 (fila superior) puedes abrir/ocultar el Mod Menu en vivo.
+
+---------------------------------------------------------------------
+RECOMENDADO EN AMD ADRENALIN (+8% a +15% FPS EXTRA GRATIS)
+---------------------------------------------------------------------
+Abre AMD Software: Adrenalin Edition -> Rendimiento -> Ajuste -> Personalizado:
+  1. Ajuste de energia: ON -> Limite de energia +50%
+  2. Ajuste de VRAM:    ON -> Temporizacion de memoria: Nivel 1 (1750 MHz stock)
+  3. Ventilador:        ON -> Cero RPM: OFF
+  4. Dale a "Aplicar cambios" arriba a la derecha.
+
+Consejo para PCs con 16 GB de RAM:
+  - Cierra Chrome/navegadores pesados mientras juegas.
+  - Ten al menos 35-40 GB libres en C: para el archivo de paginacion.
