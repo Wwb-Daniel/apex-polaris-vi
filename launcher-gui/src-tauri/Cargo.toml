@@ -1,7 +1,9 @@
+[workspace]
+
 [package]
 name = "apex-polaris-launcher"
-version = "1.0.0"
-description = "Apex Polaris Launcher — Native Victory Runtime Launcher (No Old Wolf)"
+version = "2.0.1"
+description = "Apex Polaris VI — Native RX 580 Runtime Launcher"
 authors = ["Victor de Jesus (BVX LAB)"]
 edition = "2021"
 

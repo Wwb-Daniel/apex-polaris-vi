@@ -1135,6 +1135,6 @@ c3878e7eee5ae6e5
 @fpscap=30
 @fps_wave=1
 @nonlasting_wait=50
-@fg=2
+@fg=0
 @fg_min_fps=15
 @audio=1

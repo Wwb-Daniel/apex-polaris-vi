@@ -73,10 +73,9 @@ fn build_env_map(cfg: &LauncherConfig, victory_dir: &Path) -> HashMap<String, St
         "VICTORY_OVERLAY".into(),
         if cfg.show_hud { "1" } else { "0" }.into(),
     );
-    env.insert(
-        "VICTORY_TEXTURE_MAX".into(),
-        cfg.tex_max.to_string(),
-    );
+    if cfg.tex_max > 0 && cfg.tex_max < 4096 {
+        env.insert("VICTORY_TEXTURE_MAX".into(), cfg.tex_max.to_string());
+    }
 
     if cfg.fg_mode > 0 {
         env.insert("VICTORY_IGPU_FG".into(), cfg.fg_mode.to_string());
@@ -88,6 +87,25 @@ fn build_env_map(cfg: &LauncherConfig, victory_dir: &Path) -> HashMap<String, St
     if cfg.wave64_fix {
         env.insert("VICTORY_W32_FIRSTLANE_FIX".into(), "1".into());
         env.insert("VICTORY_W32_DPP_ROWMASK_FIX".into(), "1".into());
+    }
+
+    // Trainer / ScriptHook if present next to launcher or victory.exe
+    let trainer_candidates = [
+        victory_dir.join("trainer"),
+        victory_dir
+            .parent()
+            .map(|p| p.join("trainer"))
+            .unwrap_or_default(),
+    ];
+    for c in trainer_candidates {
+        if c.is_dir() {
+            env.insert("VICTORY_SCRIPTHOOK".into(), "1".into());
+            env.insert(
+                "VICTORY_SCRIPTHOOK_DIR".into(),
+                c.to_string_lossy().to_string(),
+            );
+            break;
+        }
     }
 
     // Support files
@@ -358,8 +376,9 @@ pub fn spawn_warm_cache(
         .env("VICTORY_LIBRARY_MAP", "1")
         .env("VICTORY_DXCACHE_CAP_MB", "3500")
         .env("VICTORY_SHADER_REPLACE", "1")
-        .env("VICTORY_MESH_PACKED", "1")
+        .env("VICTORY_MESH_PACKED", "0")
         .env("VICTORY_INDIRECT_BATCH8", "1")
+        .env("VICTORY_LEGACY_MUL_ADD_ZERO", "1")
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .creation_flags(CREATE_NO_WINDOW);
