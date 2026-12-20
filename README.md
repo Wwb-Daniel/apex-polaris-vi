@@ -14,7 +14,7 @@ Built as a full-source **GPL-3.0-or-later** continuation of the VIctory / Simo /
 Measured on physical hardware (**AMD Radeon RX 580 2048SP 8 GB**, **AMD Ryzen 5 3600 6C/12T**, **16 GB DDR4 RAM**, Windows 10 22H2, `1280×720`, Series S profile, **Native — Frame Generation OFF**):
 
 - **Session length:** **36 minutes continuous open-world driving** (`0` crashes, `0` device removals, `0` multi-second driving freezes)
-- **Full 16m25s unedited driving video proof:** attached directly to the [v2.0.0 GitHub Release](https://github.com/Wwb-Daniel/apex-polaris-vi/releases/tag/v2.0.0) (`Apex-Polaris-VI-v2.0.0-RX580-16min-Driving-Proof.mp4`)
+- **Full 16m25s unedited driving video proof:** attached directly to the [v2.0.0 GitHub Release](https://github.com/Wwb-Daniel/apex-polaris-vi/releases/tag/v2.0.0) (`gameplay rx 580 16gb de ram 8 vram.mp4`)
 
 | Metric (399 samples, 36 min in-world) | Measured Value |
 |---|---|
