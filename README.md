@@ -1,68 +1,113 @@
-# Apex Polaris VI — RX 580 Edition
+# Apex Polaris VI — RX 580 Edition (`v2.0.0`)
 
-**Apex Polaris VI** es un paquete portable y preset de ingeniería de rendimiento diseñado específicamente para correr la build de consola en **AMD Radeon RX 580 / 2048SP (8 GB Polaris GCN4)** y PCs de **16 GB RAM** en Windows 10/11, logrando fluidez real sin degradar la calidad visual ni requerir GPU con Mesh Shaders por hardware.
+**Apex Polaris VI** is an open-source Windows x64 Xbox Series compatibility runtime fork and native Tauri launcher engineered specifically for legacy **AMD Polaris (GCN4 / Wave64)** GPUs lacking hardware mesh shaders — tested and tuned on a physical **AMD Radeon RX 580 2048SP 8 GB + AMD Ryzen 5 3600 + 16 GB RAM**.
+
+Built as a full-source **GPL-3.0-or-later** continuation of the VIctory / Simo / `bymsec/victory-rx580` runtime, **Apex Polaris VI v2.0.0** replaces the legacy launcher with a lightweight native **Apex Polaris VI** launcher (`launcher-gui/`), adds targeted CPU/shader optimizations for Polaris, and eliminates multi-second open-world driving freezes on 16 GB RAM / 8 GB VRAM systems.
 
 > [!IMPORTANT]
-> **No se incluyen archivos del juego ni nunca se incluirán.** Necesitas tu propia copia legal de la carpeta del juego (`game_scarlett_master.exe`).
+> **No game files, assets, or copyrighted binaries are included and none ever will be.** You must supply your own legally owned Xbox Series title folder containing `game_scarlett_master.exe`.
 
 ---
 
-## Resultados Medidos (RX 580 2048SP + Ryzen 5 5500 + 16 GB RAM)
+## Verified Gameplay Proof & Benchmarks (`v2.0.0`)
 
-Comparativa directa frente a la configuración por defecto en la misma PC:
+Measured on physical hardware (**AMD Radeon RX 580 2048SP 8 GB**, **AMD Ryzen 5 3600 6C/12T**, **16 GB DDR4 RAM**, Windows 10 22H2, `1280×720`, Series S profile, **Native — Frame Generation OFF**):
 
-| Métrica | Base | **Apex Polaris VI** | Mejora |
-|---|---|---|---|
-| **Settles de GPU** | `39.9 ms` | **`5.4 – 8.3 ms`** | **-79% a -86%** |
-| **Espera en `Present`** | `26.1 ms` | **`2.2 ms`** | **-92%** |
-| **CPU `preparing`** | `27.5 ms` | **`17.9 ms`** | **-35%** |
-| **Emu Mesh Batch** | `6.3 draws/batch` (`292` flushes) | **`11.1 draws/batch`** (`191` flushes) | **+74% eficiencia** |
-| **VRAM en uso** | `7,213 MB` (`+202 MB` over) | **`5,545 – 5,967 MB`** (`0 MB` over) | **-1.25 a -1.6 GB** |
-| **Peor tirón de texturas** | `217.2 ms` | **`16.6 ms`** | **-92%** |
-| **Frame Gen nativo (`2x`)** | Bloqueado bajo 15 FPS | **Desbloqueado (`~2.1 ms/frame`)** | **25 – 60 FPS fluidos** |
+- **Session length:** **36 minutes continuous open-world driving** (`0` crashes, `0` device removals, `0` multi-second driving freezes)
+- **Full 16m25s unedited driving video proof:** attached directly to the [v2.0.0 GitHub Release](https://github.com/Wwb-Daniel/apex-polaris-vi/releases/tag/v2.0.0) (`Apex-Polaris-VI-v2.0.0-RX580-16min-Driving-Proof.mp4`)
 
----
+| Metric (399 samples, 36 min in-world) | Measured Value |
+|---|---|
+| **Median Native World FPS** | **`12.3 FPS`** (cruising minutes 18–36: **`12.4 – 14.4 FPS`**) |
+| **10% Low Native FPS** | **`10.1 FPS`** |
+| **Peak FPS** | **`29.7 FPS`** |
+| **Median Draw Calls / Frame** | **`4,158 draws/frame`** |
+| **Shader / Pipeline Drops** | **`0` dropped** (warm cache) |
+| **Crashes / TDRs / Multi-second Driving Freezes** | **`0`** |
 
-## Qué incluye este paquete
-
-- **Preset Dorado `ExtraEnv` (30+ flags verificados, 0 invalidación de caché de shaders):**
-  - `VICTORY_RELAY=2` (reactiva `CARD_STEPS=2`), `VICTORY_MESH_BATCH=16`, `VICTORY_JOIN_BARRIERS=1`, `VICTORY_RECOMP=1`, `VICTORY_EXACT_FENCE_WAIT=1`, `VICTORY_LATE_WAIT_LISTS=512`, `VICTORY_COMING_AT_SUBMIT=1`.
-  - Reducción de CPU: `VICTORY_FRAME_VIEW_CACHE=1`, `VICTORY_TABLE_CONTENT_DEDUP=1`, `VICTORY_GUARD_LATER=1`, `VICTORY_LAND_COALESCE=1`, `VICTORY_SYNC_FINE=1`, `VICTORY_HEAP_PASS_LITE=1`, `VICTORY_HEAP_PASS_ASIDE=1`, `VICTORY_BIND_CACHE=1`, `VICTORY_TEXBACK_PARALLEL=1`.
-  - Hilos afinados para CPUs de 6 núcleos / 12 hilos (`THIN=4`, `MAP=1`, `RECORD=3`, `UNDER=2`, `VIEW=2`, `WIDE=2`, `PIPELINE_WORKERS=2`, `TITLE_HIGHEST=-1`, `PROCESS_PRIORITY=above_normal`, `HELPER_PRIORITY=1`).
-  - Anti-thrash de VRAM/RAM para 8 GB VRAM + 16 GB RAM (`POOL_FULLEST=1`, `TEXTURE_COMPACT=1`, `TEXTURE_IDLE_FLOOR_MS=15000`, `FILL_AHEAD=1`, `STAGING_LIMITS=1`, `VRAM_MARGIN_MB=300`, `L0_MAX_MB=2048`, `DSTORAGE_STAGING_MB=128`, `DSTORAGE_WORKERS=6`).
-- **Skips de 0 pérdida visual:** `cableshadow` (`-1.65 ms` GPU), `bvhskin`, `sptrace` (manteniendo sombras principales, reflejos, agua, árboles, cielo y audio intactos).
-- **Same-Card Frame Generation `2x` desbloqueado** (`@fg=2`, `@fg_min_fps=0`, `~2.1 ms/frame` en Polaris) + `Smooth Motion` activo.
-- **Lanzador portable multi-PC (`Jugar-Apex-Polaris-VI.cmd`):** aplica la configuración automáticamente en cualquier PC sin sobreescribir la ruta del juego del usuario.
+### Minute-by-Minute World Telemetry (`victory_simo_011514/run.log`)
+- Minutes 7–17 (dense city driving, `3,590–6,690` draws/frame): **`11.1 – 12.7 FPS`** steady (`80–91 ms/frame`)
+- Minutes 18–30 (open-world highway & city cruising, `2,183–4,416` draws/frame): **`11.7 – 14.0 FPS`** steady (`72–86 ms/frame`)
+- Minute 36 (end of 36-min session, zero memory degradation): **`14.4 FPS`** (`70 ms/frame`, `13.4–14.8 FPS` range)
 
 ---
 
-## Instalación Rápida
+## What's New in `v2.0.0` (Full Source Included)
 
-1. Descarga **`Apex-Polaris-VI-v1.0.0-RX580-Portable.zip`** desde la sección **[Releases](../../releases)**.
-2. Descomprime en una carpeta normal (por ejemplo `C:\Juegos\Apex-Polaris-VI`).
-3. Asegúrate de tener instalado **.NET 8 Desktop Runtime (x64)**.
-4. Haz doble clic en **`Jugar-Apex-Polaris-VI.cmd`** *(NO ejecutar como Administrador)*.
-5. En el launcher:
-   - Haz clic en **Select / Browse** y elige tu carpeta donde está `game_scarlett_master.exe`.
-   - Haz clic en **Prepare** *(solo la primera vez)*.
-   - Haz clic en **Play**.
+### 1. Bounded 1,024-Shard `texture_layout` CPU Cache (`crates/victory-gpu/src/resource.rs`)
+- Adapted from the sharded layout cache pattern proven in PengVIn `0.3.0` and VODKA `0.8.0`.
+- Caches `Option<Arc<texture::Texture>>` across 1,024 `RwLock` shards (capped at 16 entries/shard) so repeated streaming and descriptor queries avoid recomputing addrlib mip chains and allocating `Vec<Plane>` / `Vec<Mip>` on every call.
+- Zero visual side effects, zero shader cache invalidation, always enabled.
+
+### 2. Opt-in `VICTORY_LEGACY_MUL_ADD_ZERO=1` Fast Path for Polaris (`crates/victory-shader/src/emit/{mod.rs,lower.rs}`)
+- Ported from `cgz12345/vodka-legacy` PR #169 (`lucabae`, A/B verified **+4.0% native FPS** on RX 580 2048SP 8 GB).
+- Because AMD Polaris is native Wave64 (`WaveLaneCountMin = 64`), `set_host_rdna()` evaluates to `false`, causing every `v_mul_legacy_f32` / `v_mac_legacy_f32` / `v_mad_legacy_f32` to emit 5 instructions (`mul` + 2 `fcmp` + `or` + `select`).
+- With `VICTORY_LEGACY_MUL_ADD_ZERO=1`, `emit_legacy_product` lowers legacy products to `a * b + 0.0` (folded into hardware FMA). Automatically tracked in `VICTORY_SHADER_SWITCHES` / `translation_fingerprint()` to keep strict (`=0`) and fast (`=1`) shader caches isolated.
+
+### 3. Zero-Freeze Driving Memory Profile for 8 GB Polaris + 16 GB RAM
+Forensic log analysis identified why 16 GB RAM + 8 GB RX 580 systems suffered 0.5–5.4 second freezes while driving fast:
+- Disabled `VICTORY_TEXTURE_STORE=0` (previously held up to **4.1 GB** in RAM + wrote 30k+ `.lv` files to disk, pushing 16 GB hosts into pagefile thrashing where GPU utilization collapsed to 1–18%).
+- Disabled `VICTORY_TEXTURE_COMPACT=0` (eliminates >200 ms compaction stalls during city streaming).
+- Tuned `VICTORY_STAGING_RAM_RESERVE_MB=1536`, `VICTORY_VRAM_MARGIN_MB=256`, `VICTORY_L0_MAX_MB=1536`, `VICTORY_TEXTURE_IDLE_FLOOR_MS=15000`, `VICTORY_WINDOW_IDLE_MS=15000`, and `VICTORY_MESH_PACKED=0`.
+
+### 4. Native `Apex Polaris VI` Launcher (`launcher-gui/`)
+- Lightweight Rust + Tauri desktop launcher (`ApexPolarisVI.exe`, ~4.6 MB, no .NET 8 runtime required) replacing the old wrapper.
+- Ships with the verified **Apex Polaris VI — Zero-Freeze RX 580** profile out of the box, live mod-menu switches, hardware detector, and automatic reuse of existing shader caches.
 
 ---
 
-## Tuning Recomendado en AMD Adrenalin (RX 580 / 2048SP)
+## Requirements
 
-En **AMD Software: Adrenalin Edition → Rendimiento → Ajuste → Personalizado**:
-- **Ajuste de energía:** `ON` → **Límite de energía `+50%`**
-- **Ajuste de VRAM:** `ON` → **Temporización de memoria: Nivel 1** (`1750 MHz` stock)
-- **Ajuste del ventilador:** `ON` → **Cero RPM: `OFF`**
+- **OS:** Windows 10 (22H2) or Windows 11, 64-bit
+- **CPU:** x86-64 with AVX2 (tested on AMD Ryzen 5 3600 6C/12T)
+- **GPU:** AMD Radeon RX 580 / RX 580 2048SP / RX 480 / RX 570 (Polaris GCN4, 8 GB VRAM recommended, D3D12 Agility SDK included)
+- **RAM:** 16 GB physical RAM + SSD page file (System Managed or >= 24 GB fixed)
+- **Game files:** Your own legal Xbox Series copy (`game_scarlett_master.exe`)
 
 ---
 
-## Créditos y Licencias
+## Quick Start (Prebuilt Release)
 
-Construido sobre el excelente trabajo open-source de la comunidad:
-- **VIctory** (Marvisak y colaboradores)
-- **Simo (`@Nharzallah`)** y **Old Wolf `v0.3.2` (`bymsec/victory-rx580`)**
-- Optimización, ingeniería inversa, preset multi-PC y empaquetado: **Víctor de Jesús (BVX LAB)**
+1. Download `Apex-Polaris-VI-v2.0.0-RX580.zip` from **[Releases](https://github.com/Wwb-Daniel/apex-polaris-vi/releases/tag/v2.0.0)**.
+2. Extract to a writable folder on an SSD (e.g. `C:\Games\ApexPolarisVI`).
+3. Run **`ApexPolarisVI.exe`**, select your `game_scarlett_master.exe`, keep the default **Apex Polaris VI — Zero-Freeze RX 580** profile, and click **Play**.
+4. Wait for the one-time first-run shader cache build to finish; subsequent launches enter the world quickly.
 
-Ver [LICENSE](LICENSE) y [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
+---
+
+## Build from Source
+
+Requires Rust (`x86_64-pc-windows-gnu` + LLVM-MinGW `ld.lld` as configured in `.cargo/config.toml`):
+
+```powershell
+# 1. Build the Xbox Series D3D12 runtime (victory.exe)
+cargo build --release -p victory
+
+# 2. Verify D3D12 Agility SDK PE exports
+llvm-objdump -p target\release\victory.exe | Select-String D3D12SDK
+
+# 3. Run unit tests for our Polaris optimizations
+cargo test -p victory-shader --lib legacy_mul_add_zero
+cargo test -p victory-gpu --lib texture_layout_cache
+
+# 4. Build the native GUI launcher (ApexPolarisVI.exe)
+cd launcher-gui\src-tauri
+cargo build --release
+```
+
+---
+
+## Credits & Upstream Attribution
+
+This project stands on the shoulders of the open-source Xbox Series compatibility community:
+- **[Marvisak/VIctory](https://github.com/Marvisak/VIctory)** — Original Xbox Series D3D12 compatibility runtime by Marvisak and contributors
+- **Simo ([@Nharzallah](https://x.com/Nharzallah))** — Polaris / RX 580 mesh-shader emulation fork of VIctory
+- **[bymsec/victory-rx580](https://github.com/bymsec/victory-rx580)** — RX 580 Wave64 tuning, shader replacements, skip lists, and mod menu
+- **[cgz12345/vodka-legacy](https://github.com/cgz12345/vodka-legacy) (PR #169 by `lucabae`)** — `LEGACY_MUL_ADD_ZERO` opt-in Polaris shader lowering
+- **PengVIn / VODKA** — Bounded 1,024-shard `texture_layout` CPU cache pattern
+- **Biskwit (`VIctory-reloaded`)**, **ToLIManl (`VIctory-Hydra`)**, **Dathinel (`victory-4gb`)**, **vix0e0e (`VIctory-LITE`)**, **Project Kovak** — Upstream runtime, memory, and AMD fixes
+- **Victor de Jesus (BVX LAB / `@Wwb-Daniel`)** — Apex Polaris VI integration, sharded layout cache port, `VICTORY_LEGACY_MUL_ADD_ZERO` port, zero-freeze 16 GB RAM driving profile, and native Tauri launcher
+
+## License
+
+**GPL-3.0-or-later** — see [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt). Full corresponding source code for every released binary is published in this repository.

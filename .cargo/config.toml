@@ -1,0 +1,10 @@
+[alias]
+xtask = "run --quiet --package xtask --"
+
+# Native Zen 3 (Ryzen 5 5500 / Cezanne) codegen: unlocks AVX2/FMA/BMI2/LZCNT/POPCNT
+# across all emulator hot paths (zero impact on shader cache keys or game files).
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-cpu=znver3"]
+
+[target.x86_64-pc-windows-gnu]
+rustflags = ["-C", "target-cpu=znver3"]

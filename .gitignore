@@ -1,5 +1,13 @@
-dist/
+/target/
+/dist/
+**/target/
+*.exe
+*.dll
+*.pdb
 *.zip
+*.mp4
 *.log
-*.tmp
-runtime/
+*.dmp
+*.bak*
+.DS_Store
+Thumbs.db
