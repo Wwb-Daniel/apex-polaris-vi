@@ -1,6 +1,6 @@
 # Apex Polaris VI — RX 580 Edition (`v2.0.0`)
 
-**Apex Polaris VI** is an open-source Windows x64 Xbox Series compatibility runtime fork and native Tauri launcher engineered specifically for legacy **AMD Polaris (GCN4 / Wave64)** GPUs lacking hardware mesh shaders — tested and tuned on a physical **AMD Radeon RX 580 2048SP 8 GB + AMD Ryzen 5 3600 + 16 GB RAM**.
+**Apex Polaris VI** is an open-source Windows x64 Xbox Series compatibility runtime fork and native Tauri launcher engineered specifically for legacy **AMD Polaris (GCN4 / Wave64)** GPUs lacking hardware mesh shaders — tested and tuned on a physical **AMD Radeon RX 580 2048SP 8 GB + AMD Ryzen 5 5500 + 16 GB RAM**.
 
 Built as a full-source **GPL-3.0-or-later** continuation of the VIctory / Simo / `bymsec/victory-rx580` runtime, **Apex Polaris VI v2.0.0** replaces the legacy launcher with a lightweight native **Apex Polaris VI** launcher (`launcher-gui/`), adds targeted CPU/shader optimizations for Polaris, and eliminates multi-second open-world driving freezes on 16 GB RAM / 8 GB VRAM systems.
 
@@ -11,7 +11,7 @@ Built as a full-source **GPL-3.0-or-later** continuation of the VIctory / Simo /
 
 ## Verified Gameplay Proof & Benchmarks (`v2.0.0`)
 
-Measured on physical hardware (**AMD Radeon RX 580 2048SP 8 GB**, **AMD Ryzen 5 3600 6C/12T**, **16 GB DDR4 RAM**, Windows 10 22H2, `1280×720`, Series S profile, **Native — Frame Generation OFF**):
+Measured on physical hardware (**AMD Radeon RX 580 2048SP 8 GB**, **AMD Ryzen 5 5500 6C/12T**, **16 GB DDR4 RAM**, Windows 10 22H2, `1280×720`, Series S profile, **Native — Frame Generation OFF**):
 
 - **Session length:** **36 minutes continuous open-world driving** (`0` crashes, `0` device removals, `0` multi-second driving freezes)
 - **Full 16m25s unedited driving video proof:** attached directly to the [v2.0.0 GitHub Release](https://github.com/Wwb-Daniel/apex-polaris-vi/releases/tag/v2.0.0) (`gameplay rx 580 16gb de ram 8 vram.mp4`)
@@ -59,7 +59,7 @@ Forensic log analysis identified why 16 GB RAM + 8 GB RX 580 systems suffered 0.
 ## Requirements
 
 - **OS:** Windows 10 (22H2) or Windows 11, 64-bit
-- **CPU:** x86-64 with AVX2 (tested on AMD Ryzen 5 3600 6C/12T)
+- **CPU:** x86-64 with AVX2 (tested on AMD Ryzen 5 5500 6C/12T)
 - **GPU:** AMD Radeon RX 580 / RX 580 2048SP / RX 480 / RX 570 (Polaris GCN4, 8 GB VRAM recommended, D3D12 Agility SDK included)
 - **RAM:** 16 GB physical RAM + SSD page file (System Managed or >= 24 GB fixed)
 - **Game files:** Your own legal Xbox Series copy (`game_scarlett_master.exe`)
